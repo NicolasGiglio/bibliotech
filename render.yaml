@@ -1,0 +1,8 @@
+# Despliegue en Render (https://render.com) con el plan gratuito, usando el Dockerfile.
+# Los datos viven en disco efímero: se regeneran con datos demo en cada reinicio.
+services:
+  - type: web
+    name: bibliotech-nicolasgiglio
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/estadisticas

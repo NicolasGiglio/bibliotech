@@ -7,6 +7,8 @@ Se puede usar de dos formas que comparten **la misma lógica de negocio y los mi
 - **Modo web:** API REST con Spring Boot + panel web + documentación interactiva (Swagger).
 - **Modo consola:** menú interactivo en la terminal.
 
+[![CI](https://github.com/NicolasGiglio/bibliotech/actions/workflows/ci.yml/badge.svg)](https://github.com/NicolasGiglio/bibliotech/actions/workflows/ci.yml)
+
 **Stack:** Java 17 · Spring Boot 3.5 · Bean Validation · springdoc-openapi (Swagger UI) · JUnit 5 · MockMvc · Maven · JavaScript · HTML5 · CSS3
 
 ![Panel](docs/panel.png)
@@ -91,3 +93,11 @@ java -jar target/bibliotech-2.0.0.jar
 ```
 
 En la primera ejecución se cargan datos de ejemplo; después todo se guarda en la carpeta `datos/`.
+
+## ☁️ Desplegar en Render
+
+El repositorio incluye `render.yaml` y un `Dockerfile`, así que se publica con un clic en el plan gratuito de Render:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/NicolasGiglio/bibliotech)
+
+> En el plan gratuito el servicio se suspende tras 15 minutos sin visitas: el primer acceso puede tardar alrededor de un minuto. Los datos son de demostración y se reinician con cada arranque.
