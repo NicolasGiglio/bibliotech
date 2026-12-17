@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiblioTech · Gestión de biblioteca</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="marca">
+        <span class="marca-icono">📚</span>
+        <div><strong>BiblioTech</strong><small>Gestión de biblioteca</small></div>
+    </div>
+    <nav id="menu">
+        <a href="#panel" data-vista="panel"><span>◧</span> Panel</a>
+        <a href="#catalogo" data-vista="catalogo"><span>▤</span> Catálogo</a>
+        <a href="#socios" data-vista="socios"><span>◉</span> Socios</a>
+        <a href="#prestamos" data-vista="prestamos"><span>⇄</span> Préstamos</a>
+    </nav>
+    <a class="api-link" href="swagger-ui.html" target="_blank" rel="noopener">⚙ Documentación de la API</a>
+</aside>
+
+<main>
+    <!-- ======================= PANEL ======================= -->
+    <section id="vista-panel" class="vista">
+        <header class="encabezado">
+            <div><h1>Panel</h1><p class="sub" id="fechaHoy"></p></div>
+            <button class="btn btn-primario" data-accion="nuevo-prestamo">+ Nuevo préstamo</button>
+        </header>
+        <div class="kpis" id="kpis"></div>
+        <div class="columnas">
+            <article class="tarjeta">
+                <h2>⚠ Préstamos vencidos</h2>
+                <div id="listaVencidos"></div>
+            </article>
+            <article class="tarjeta">
+                <h2>🏆 Más prestados</h2>
+                <ol id="ranking" class="ranking"></ol>
+            </article>
+        </div>
+    </section>
+
+    <!-- ======================= CATÁLOGO ======================= -->
+    <section id="vista-catalogo" class="vista">
+        <header class="encabezado">
+            <div><h1>Catálogo</h1><p class="sub" id="resumenCatalogo"></p></div>
+            <div class="acciones">
+                <input type="search" id="buscarLibro" placeholder="Buscar por título, autor o género…">
+                <button class="btn btn-primario" data-accion="nuevo-libro">+ Agregar libro</button>
+            </div>
+        </header>
+        <div id="gridLibros" class="libros"></div>
+    </section>
+
+    <!-- ======================= SOCIOS ======================= -->
+    <section id="vista-socios" class="vista">
+        <header class="encabezado">
+            <div><h1>Socios</h1><p class="sub">Estándar: 3 libros / 14 días · Premium: 6 libros / 30 días</p></div>
+            <button class="btn btn-primario" data-accion="nuevo-socio">+ Nuevo socio</button>
+        </header>
+        <div class="tarjeta"><table class="tabla" id="tablaSocios"></table></div>
+    </section>
+
+    <!-- ======================= PRÉSTAMOS ======================= -->
+    <section id="vista-prestamos" class="vista">
+        <header class="encabezado">
+            <div><h1>Préstamos</h1><p class="sub">Multa por atraso: $ 500 por día</p></div>
+            <button class="btn btn-primario" data-accion="nuevo-prestamo">+ Nuevo préstamo</button>
+        </header>
+        <div class="chips" id="filtroPrestamos">
+            <button data-estado="" class="activo">Todos</button>
+            <button data-estado="ACTIVO">Activos</button>
+            <button data-estado="VENCIDO">Vencidos</button>
+            <button data-estado="DEVUELTO">Devueltos</button>
+        </div>
+        <div class="tarjeta"><table class="tabla" id="tablaPrestamos"></table></div>
+    </section>
+</main>
+
+<!-- ======================= DIÁLOGOS ======================= -->
+<dialog id="dlgLibro">
+    <form data-recurso="libros">
+        <h2>Agregar libro</h2>
+        <label>ISBN-13 <input name="isbn" required placeholder="978-…" autocomplete="off"></label>
+        <label>Título <input name="titulo" required maxlength="150"></label>
+        <label>Autor <input name="autor" required maxlength="100"></label>
+        <div class="fila">
+            <label>Año <input name="anio" type="number" required min="1450" max="2100"></label>
+            <label>Ejemplares <input name="ejemplares" type="number" required min="1" max="500" value="1"></label>
+        </div>
+        <label>Género <input name="genero" maxlength="60" list="generos"></label>
+        <datalist id="generos"><option>Novela</option><option>Cuentos</option><option>Programación</option><option>Historia</option><option>Ciencia</option></datalist>
+        <p class="ayuda">Si el ISBN ya existe, se suman los ejemplares.</p>
+        <p class="error-form" hidden></p>
+        <div class="botones"><button type="button" class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario">Guardar</button></div>
+    </form>
+</dialog>
+
+<dialog id="dlgSocio">
+    <form data-recurso="socios">
+        <h2>Nuevo socio</h2>
+        <label>Nombre <input name="nombre" required maxlength="100"></label>
+        <label>Email <input name="email" type="email" required></label>
+        <div class="opciones">
+            <label><input type="radio" name="tipo" value="ESTANDAR" checked><span><strong>Estándar</strong><small>3 libros · 14 días</small></span></label>
+            <label><input type="radio" name="tipo" value="PREMIUM"><span><strong>Premium</strong><small>6 libros · 30 días</small></span></label>
+        </div>
+        <p class="error-form" hidden></p>
+        <div class="botones"><button type="button" class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario">Registrar</button></div>
+    </form>
+</dialog>
+
+<dialog id="dlgPrestamo">
+    <form data-recurso="prestamos">
+        <h2>Nuevo préstamo</h2>
+        <label>Libro <select name="isbn" required></select></label>
+        <label>Socio <select name="socioId" required></select></label>
+        <p class="ayuda" id="infoVencimiento"></p>
+        <p class="error-form" hidden></p>
+        <div class="botones"><button type="button" class="btn" data-cerrar>Cancelar</button><button class="btn btn-primario">Prestar</button></div>
+    </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

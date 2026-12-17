@@ -1,0 +1,4 @@
+# Scripts de Unix con LF y de Windows con CRLF, sin importar el sistema del que clona
+mvnw        text eol=lf
+*.cmd       text eol=crlf
+*.bat       text eol=crlf
