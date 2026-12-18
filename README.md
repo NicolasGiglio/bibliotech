@@ -9,6 +9,8 @@ Se puede usar de dos formas que comparten **la misma lógica de negocio y los mi
 
 [![CI](https://github.com/NicolasGiglio/bibliotech/actions/workflows/ci.yml/badge.svg)](https://github.com/NicolasGiglio/bibliotech/actions/workflows/ci.yml)
 
+🔗 **Demo online:** https://bibliotech-nicolasgiglio.onrender.com · [API (Swagger)](https://bibliotech-nicolasgiglio.onrender.com/swagger-ui.html)
+
 **Stack:** Java 17 · Spring Boot 3.5 · Bean Validation · springdoc-openapi (Swagger UI) · JUnit 5 · MockMvc · Maven · JavaScript · HTML5 · CSS3
 
 ![Panel](docs/panel.png)
